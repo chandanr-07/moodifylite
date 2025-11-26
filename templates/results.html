@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-2xl mx-auto">
+  <h1 class="text-2xl font-semibold mb-2">Detected mood: {{ mood.name|capitalize }}</h1>
+  <p class="mb-4">{{ mood.description }}</p>
+  <section class="mb-4">
+    <h3 class="font-medium">Quotes</h3>
+    <ul class="list-disc pl-6">
+    {% for q in quotes %}
+      <li>"{{ q.quote }}" - <em>{{ q.author or 'Unknown' }}</em></li>
+    {% else %}
+      <li>No quotes found.</li>
+    {% endfor %}
+    </ul>
+  </section>
+  <section>
+    <h3 class="font-medium">Songs</h3>
+    <ul class="list-disc pl-6">
+    {% for s in songs %}
+      <li><a href="{{ s.url }}" target="_blank" class="text-blue-600">{{ s.title }} - {{ s.artist }}</a></li>
+    {% else %}
+      <li>No songs found.</li>
+    {% endfor %}
+    </ul>
+  </section>
+  <div class="mt-4">
+    <a href="{{ url_for('index') }}" class="text-sm text-gray-700">Back</a>
+  </div>
+</div>
+{% endblock %}

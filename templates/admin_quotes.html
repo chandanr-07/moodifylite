@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div>
+  <h1 class="text-2xl">Manage Quotes</h1>
+  <form action="{{ url_for('add_quote') }}" method="post" class="mt-3">
+    <select name="mood_id" class="p-2 border rounded">
+      {% for m in moods %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}
+    </select>
+    <textarea name="quote" placeholder="quote text" class="p-2 border rounded" required></textarea>
+    <input name="author" placeholder="author" class="p-2 border rounded">
+    <button class="px-3 py-1 bg-green-600 text-white rounded">Add</button>
+  </form>
+  <table class="w-full mt-4">
+    <tr><th>ID</th><th>Quote</th><th>Author</th><th>Mood</th><th>Action</th></tr>
+    {% for q in quotes %}
+    <tr>
+      <td>{{ q.id }}</td><td>{{ q.quote|truncate(70) }}</td><td>{{ q.author }}</td><td>{{ q.mood_name }}</td>
+      <td><a href="{{ url_for('delete_quote', id=q.id) }}" class="text-red-600">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

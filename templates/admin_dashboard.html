@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div>
+  <h1 class="text-2xl">Admin Dashboard</h1>
+  <div class="mt-4 space-x-3">
+    <a href="{{ url_for('admin_moods') }}" class="text-blue-600">Manage Moods</a>
+    <a href="{{ url_for('admin_songs') }}" class="text-blue-600">Manage Songs</a>
+    <a href="{{ url_for('admin_quotes') }}" class="text-blue-600">Manage Quotes</a>
+    <a href="{{ url_for('admin_logout') }}" class="text-red-600">Logout</a>
+  </div>
+  <h3 class="mt-6">Recent Logs</h3>
+  <ul class="list-disc pl-6">
+  {% for l in logs %}
+    <li>[{{ l.created_at }}] "{{ l.user_text|truncate(80) }}" → {{ l.detected_mood }}</li>
+  {% else %}
+    <li>No logs yet.</li>
+  {% endfor %}
+  </ul>
+</div>
+{% endblock %}
